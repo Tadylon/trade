@@ -1,3 +1,6 @@
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+
 from datetime import datetime
 from vnpy.trader.setting import SETTINGS
 from vnpy_ctabacktester.engine import BacktestingEngine
@@ -45,16 +48,45 @@ def run_my_backtest():
     print("数据加载完成，开始撮合回测...")
     engine.run_backtesting()
 
-    # ================= 5. 结果计算与展示 =================
+# ================= 5. 结果计算与展示 =================
     print("回测结束，开始计算资金曲线...")
-    # 计算每日资金净值
     df = engine.calculate_result()
-    
-    # 计算详细的统计学指标 (夏普比率、最大回撤等)，并打印在控制台
     engine.calculate_statistics()
     
-    # 弹出可视化的资金曲线图表
-    engine.show_chart()
+
+    # 解决 matplotlib 图表里的中文显示问题 (防止变成框框)
+    mpl.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+    mpl.rcParams['axes.unicode_minus'] = False 
+
+    # 从回测引擎中提取算好的每日数据
+    daily_df = engine.daily_df
+    
+    # 开始画图
+    plt.figure(figsize=(12, 6))  # 设置画布大小 (宽12，高6)
+    
+    # 画出资金净值曲线 (balance)
+    plt.plot(daily_df.index, daily_df["balance"], label="资金余额 (Balance)", color="#e74c3c", linewidth=2)
+    
+    # 增加图表装饰
+    plt.title(f"布林带策略回测资金曲线 - rb2410", fontsize=15)
+    plt.xlabel("日期", fontsize=12)
+    plt.ylabel("账户资金 (元)", fontsize=12)
+    plt.grid(True, linestyle="--", alpha=0.6)  # 加上网格线
+    plt.legend()  # 显示图例
+    
+    # 自动调整日期标签的显示角度，防止重叠
+    plt.gcf().autofmt_xdate()
+
+    # 1. 将图像保存到你的项目文件夹里
+    pic_name = "boll_backtest_result.png"
+    plt.savefig(pic_name, dpi=300, bbox_inches="tight")
+    print(f"\n✅ 太棒了！资金曲线已成功保存为图片：{pic_name}")
+
+    # 2. 尝试在屏幕上直接显示出来
+    plt.show()
+
+if __name__ == "__main__":
+    run_my_backtest()
 
 if __name__ == "__main__":
     run_my_backtest()
