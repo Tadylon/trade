@@ -11,8 +11,7 @@ from vnpy_ctastrategy import (
 
 class SimpleBollStrategy(CtaTemplate):
     """
-    纯粹的布林带通道突破策略
-    作者：用Python的交易员 (你的名字)
+    author: enthuswine
     """
     author = "tadylon"
 
