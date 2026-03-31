@@ -12,7 +12,8 @@ from vnpy_ctastrategy import CtaStrategyApp
 from vnpy_ctabacktester import CtaBacktesterApp
 from vnpy_ctp import CtpGateway 
 
-
+# 这里导入你的策略类，确保路径正确
+from strategies.simple_boll_strategy import SimpleBollStrategy
 
 def load_config(file_path: str="config.json") -> dict:
     """加载配置文件"""
@@ -26,15 +27,19 @@ def load_config(file_path: str="config.json") -> dict:
     return config
 
 def main():
-    # 切换工作目录到当前脚本所在目录，确保配置文件和资源能够正确加载
-    os.chdir(Path(__file__).parent)
 
     qapp = create_qapp()    
     event_engine = EventEngine()
     main_engine = MainEngine(event_engine)
     main_engine.add_gateway(CtpGateway) 
-
+    
     config = load_config()
+    if config and "gateway" in config and "CTP" in config["gateway"]:
+        ctp_setting = config["gateway"]["CTP"]
+        # 调用主引擎的连接功能
+        main_engine.connect(ctp_setting, "CTP")
+    else:
+        print("未检测到 CTP 自动连接配置，请在界面中手动连接。")
 
     #加载核心模块
     main_engine.add_app(DataManagerApp)
@@ -42,20 +47,15 @@ def main():
     main_engine.add_app(CtaStrategyApp)
     main_engine.add_app(CtaBacktesterApp)
 
+    # 拿到回测引擎的底层字典，直接强行把你的策略注进去！
+    backtester_engine = main_engine.get_engine("CtaBacktester")
+    backtester_engine.classes["SimpleBollStrategy"] = SimpleBollStrategy
+
 
     # 动态读取 CTP 账号密码并连接
     main_window = MainWindow(main_engine, event_engine)
     main_window.show()
     
-    config = load_config()
-    if config and "gateway" in config and "CTP" in config["gateway"]:
-        ctp_setting = config["gateway"]["CTP"]
-        print("尝试自动连接 CTP 接口...")
-        # 调用主引擎的连接功能
-        main_engine.connect(ctp_setting, "CTP")
-    else:
-        print("未检测到 CTP 自动连接配置，请在界面中手动连接。")
-
 
     
     sys.exit(qapp.exec())
