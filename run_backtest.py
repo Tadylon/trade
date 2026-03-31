@@ -5,10 +5,8 @@ from datetime import datetime
 from vnpy.trader.setting import SETTINGS
 from vnpy_ctabacktester.engine import BacktestingEngine
 
-# 导入你想要回测的策略 (这里使用 vn.py 自带的双均线策略作为演示)
-from vnpy_ctastrategy.strategies.double_ma_strategy import DoubleMaStrategy
-
-from Strategies.simple_boll_strategy import SimpleBollStrategy
+# 从策略文件里导入你要测试的策略类
+from strategies.simple_boll_strategy import SimpleBollStrategy
 
 def run_my_backtest():
     # ================= 1. 环境与数据配置 =================

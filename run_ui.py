@@ -1,4 +1,5 @@
 import sys
+import os
 import json
 from pathlib import Path
 
@@ -25,6 +26,9 @@ def load_config(file_path: str="config.json") -> dict:
     return config
 
 def main():
+    # 切换工作目录到当前脚本所在目录，确保配置文件和资源能够正确加载
+    os.chdir(Path(__file__).parent)
+
     qapp = create_qapp()    
     event_engine = EventEngine()
     main_engine = MainEngine(event_engine)
@@ -32,20 +36,27 @@ def main():
 
     config = load_config()
 
-    # 动态读取 CTP 账号密码并连接
-    main_engine.connect(config["gateway"]["CTP"],"CTP")
-
     #加载核心模块
     main_engine.add_app(DataManagerApp)
     # 添加 CTA 策略应用和数据管理应用
-    cta_engine = main_engine.add_app(CtaStrategyApp)
+    main_engine.add_app(CtaStrategyApp)
     main_engine.add_app(CtaBacktesterApp)
-    #动态加载策略配置
-    start_cfg = config["strategy"]
+
 
     # 动态读取 CTP 账号密码并连接
     main_window = MainWindow(main_engine, event_engine)
     main_window.show()
+    
+    config = load_config()
+    if config and "gateway" in config and "CTP" in config["gateway"]:
+        ctp_setting = config["gateway"]["CTP"]
+        print("尝试自动连接 CTP 接口...")
+        # 调用主引擎的连接功能
+        main_engine.connect(ctp_setting, "CTP")
+    else:
+        print("未检测到 CTP 自动连接配置，请在界面中手动连接。")
+
+
     
     sys.exit(qapp.exec())
 
