@@ -46,7 +46,7 @@ def fetch_futures_data():
             high_price=float(row['high']),
             low_price=float(row['low']),
             close_price=float(row['close']),
-            gateway_name="DB"
+            gateway_name="Akshare"
         )
         bars.append(bar)
 

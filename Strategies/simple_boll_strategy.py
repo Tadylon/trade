@@ -13,7 +13,7 @@ class SimpleBollStrategy(CtaTemplate):
     """
     author: enthuswine
     """
-    author = "tadylon"
+    author = "用Python的交易员"
 
     # 定义策略参数 (在 UI 或 回测脚本中可以修改)
     boll_window = 20    # 计算布林带的K线数量 (默认20天)
