@@ -5,8 +5,6 @@ from datetime import datetime
 from vnpy.trader.setting import SETTINGS
 from vnpy_ctabacktester.engine import BacktestingEngine
 
-# 从策略文件里导入你要测试的策略类
-from strategies.simple_boll_strategy import SimpleBollStrategy
 
 def run_my_backtest():
     # ================= 1. 环境与数据配置 =================
@@ -36,8 +34,6 @@ def run_my_backtest():
         "boll_window": 20,   # 布林带窗口大小
         "boll_dev": 2.0      # 布林带标准差倍数
     }
-    # 把策略类和参数送入引擎
-    engine.add_strategy(SimpleBollStrategy, strategy_setting)
 
     # ================= 4. 执行回测流程 =================
     print("开始加载历史数据...")

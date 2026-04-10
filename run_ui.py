@@ -13,7 +13,7 @@ from vnpy_ctabacktester import CtaBacktesterApp
 from vnpy_ctp import CtpGateway 
 
 # 这里导入你的策略类，确保路径正确
-from strategies.simple_boll_strategy import SimpleBollStrategy
+#from strategies.simple_boll_strategy import SimpleBollStrategy
 
 def load_config(file_path: str="config.json") -> dict:
     """加载配置文件"""
@@ -48,8 +48,8 @@ def main():
     main_engine.add_app(CtaBacktesterApp)
 
     # 拿到回测引擎的底层字典，直接强行把你的策略注进去！
-    backtester_engine: CtaBacktesterApp = main_engine.get_engine("CtaBacktester")
-    backtester_engine.classes["SimpleBollStrategy"] = SimpleBollStrategy
+    #backtester_engine: CtaBacktesterApp = main_engine.get_engine("CtaBacktester")
+    #backtester_engine.classes["SimpleBollStrategy"] = SimpleBollStrategy
 
 
     # 动态读取 CTP 账号密码并连接
